@@ -1,11 +1,12 @@
 #' Simulate Marine Ecosystem Bioenergetics from Config (with Per-TL Harvest Tracking)
 #'
 #' @param config_df A dataframe with two columns: 'Parameter' and 'Value'.
+#' @param harvest_ts A optional dataframe with columns 'Time' and 'Harvest', representing the time series of total harvests to be applied at each timestep.
 #'
 #' @return A data.frame containing the biomass of all pools and annual harvests over time.
 #' @export
 
-run_eco_energetic_model = function(config){
+run_eco_energetic_model = function(config, harvest_ts = NULL){
   
   list2env(config, envir = environment())
   
@@ -99,7 +100,12 @@ run_eco_energetic_model = function(config){
     
       
       # Calculate intended harvest for this specific trophic level
-      intended_harvest <- harvest.tot * pred.harvest.prop[i]
+      if(!is.null(harvest_ts)){
+        intended_harvest = harvest_ts$harvest[which(harvest_ts$Time == t)] *pred.harvest.prop[i]
+      }else{
+        intended_harvest <- harvest.tot * pred.harvest.prop[i]  
+      }
+      
       
       # Determine available biomass before harvest is applied
       mortality <- prev_tl[i] * pred.mort[i]

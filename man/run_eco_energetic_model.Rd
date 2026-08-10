@@ -4,9 +4,11 @@
 \alias{run_eco_energetic_model}
 \title{Simulate Marine Ecosystem Bioenergetics from Config (with Per-TL Harvest Tracking)}
 \usage{
-run_eco_energetic_model(config)
+run_eco_energetic_model(config, harvest_ts = NULL)
 }
 \arguments{
+\item{harvest_ts}{A optional dataframe with columns 'Time' and 'Harvest', representing the time series of total harvests to be applied at each timestep.}
+
 \item{config_df}{A dataframe with two columns: 'Parameter' and 'Value'.}
 }
 \value{

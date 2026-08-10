@@ -6,14 +6,20 @@
 #' @return A ggplot object
 #' @export
 #' 
-plot_foodweb_results <- function(results_df, plot_type = "biomass") {
+plot_foodweb_results <- function(results_df, plot_type = "biomass", include_pp = F) {
   
   if (plot_type == "biomass") {
     
     #Det biomass columns
     bio_cols = grep('.bio_',names(results_df),value =T)
-    plot.df = results_df |> 
-      dplyr::select(Time, ppd, dplyr::all_of(bio_cols))
+    if(include_pp){
+      plot.df = results_df |> 
+        dplyr::select(Time, ppd, dplyr::all_of(bio_cols))
+    }else{
+      plot.df = results_df |> 
+        dplyr::select(Time, dplyr::all_of(bio_cols))
+    }
+ 
     title_text <- "Marine Ecosystem Biomass Over Time"
     y_text <- "Mass (mg C)"
     
@@ -43,7 +49,7 @@ plot_foodweb_results <- function(results_df, plot_type = "biomass") {
     
     title_text <- "Cumulative Removal Pools"
     y_text <- "Biomass (mg C y-1)"
-  }else{
+  }else {
     stop("plot_type must be 'biomass', 'harvest', 'flux', 'cumulative'")
   }
   

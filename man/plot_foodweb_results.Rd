@@ -4,7 +4,7 @@
 \alias{plot_foodweb_results}
 \title{Plot Marine Ecosystem Mass Balance Results}
 \usage{
-plot_foodweb_results(results_df, plot_type = "biomass")
+plot_foodweb_results(results_df, plot_type = "biomass", include_pp = F)
 }
 \arguments{
 \item{results_df}{Dataframe output from \code{simulate_marine_foodweb}}
