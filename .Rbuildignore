@@ -1,3 +1,7 @@
 ^.*\.Rproj$
 ^\.Rproj\.user$
 ^EOFenergetics\.Rproj$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$
+^\.github$
