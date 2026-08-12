@@ -4,12 +4,14 @@
 \alias{plot_ppr_ratio}
 \title{Function to plot PPR Ratio Statistics}
 \usage{
-plot_ppr_ratio(results_df, config_df)
+plot_ppr_ratio(results_df, config_df, t_start = NULL)
 }
 \arguments{
 \item{results_df}{results_df Dataframe output from \code{simulate_marine_foodweb}}
 
 \item{config_df}{A dataframe with two columns: 'Parameter' and 'Value'.}
+
+\item{t_start}{Numeric. start year for plotting}
 }
 \description{
 Function to plot PPR Ratio Statistics

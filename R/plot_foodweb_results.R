@@ -2,11 +2,12 @@
 #'
 #' @param results_df Dataframe output from `simulate_marine_foodweb`
 #' @param plot_type Character. Either "biomass", "harvest", "flux", or "cumulative".
+#' @param t_start Numeric. Optional start year of plots
 #'
 #' @return A ggplot object
 #' @export
 #' 
-plot_foodweb_results <- function(results_df, plot_type = "biomass", include_pp = F) {
+plot_foodweb_results <- function(results_df, plot_type = "biomass", include_pp = F,t_start = NULL) {
   
   if (plot_type == "biomass") {
     
@@ -19,7 +20,7 @@ plot_foodweb_results <- function(results_df, plot_type = "biomass", include_pp =
       plot.df = results_df |> 
         dplyr::select(Time, dplyr::all_of(bio_cols))
     }
- 
+    
     title_text <- "Marine Ecosystem Biomass Over Time"
     y_text <- "Mass (mg C)"
     
@@ -59,8 +60,8 @@ plot_foodweb_results <- function(results_df, plot_type = "biomass", include_pp =
   # Clean up names for the legend
   long_df$Var <- gsub("ppd", "Primary Producers", long_df$Var)
   long_df$Var <- gsub("seq.bio", "Sequestered Biomass", long_df$Var)
-  long_df$Var <- gsub("pred.bio_", "Trophic Level ", long_df$Var)
-  long_df$Var <- gsub("pred.harvest_", "Harvest: TL ", long_df$Var)
+  long_df$Var <- gsub("pred.bio_", "Predator Predator ", long_df$Var)
+  long_df$Var <- gsub("pred.harvest_", "Harvest: Predator  ", long_df$Var)
   long_df$Var <- gsub("respiration.cum", "Cumulative Respiration", long_df$Var)
   long_df$Var <- gsub("harvest.cum", "Cumulative Harvest", long_df$Var)
   long_df$Var <- gsub("detritus.cum", "Cumulative Detritus", long_df$Var)
@@ -68,6 +69,9 @@ plot_foodweb_results <- function(results_df, plot_type = "biomass", include_pp =
   long_df$Var <- gsub("harvest.flux", "Harvest Flux", long_df$Var)
   long_df$Var <- gsub("detritus.flux", "Detritus Flux", long_df$Var)
   
+  if(!is.null(t_start)){
+    long_df = dplyr::filter(long_df, Time >= t_start)
+  }
   # Plot
   ggplot2::ggplot(long_df, ggplot2::aes(x = Time, y = Value, color = Var)) +
     ggplot2::geom_line(linewidth = 1.2) +

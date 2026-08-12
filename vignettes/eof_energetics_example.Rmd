@@ -41,6 +41,7 @@ To start define a set of configuration parameters.All biomass parameters are in 
 -   pred.assim: proportion of consumed biomass assimilated into somatic tissue
 -   pred.mort: proportion of current biomass lost to natural mortality
 -   pred.bio_init: initial biomass of all consumers
+-   pred.tl: TL of each predator
 -   harvest.tot: total harvest (mg C time-1)
 -   pred.harvest.prop: proportion of harvest from each TL
 -   det.bio_init: initial biomass of detritus
@@ -48,8 +49,8 @@ To start define a set of configuration parameters.All biomass parameters are in 
 ```{r}
 config.orig = list(
   time_steps = 100,
-  ppd = 5000,
-  pp_init = 10000,
+  ppd = 1E6,
+  pp_init = 5E6,
   pp.seq = 0.05,
   seq.bio_init = 0,
   tl.max = 3,
@@ -58,6 +59,7 @@ config.orig = list(
   pred.assim = c(0.1, 0.1, 0.1),
   pred.bio_init = c(2000,1000,500),
   pred.mort = c(0.01,0.01,0.01),
+  pred.tl = c(2,3,4),
   harvest.tot = 0,
   pred.harvest.prop = c(0.5,0.3,0.2),
   det.bio_init = 0
@@ -72,7 +74,7 @@ Unfortunately, it's an unbalanced model, so most species crash.
 
 ```{r echo=FALSE}
 model_orig = run_eco_energetic_model(config = config.orig )
-plot_foodweb_results(model_orig, plot_type = 'biomass')
+plot_foodweb_results(model_orig, plot_type = 'biomass',t_start = 5)
 ```
 
 ## Calibrating Configs
@@ -87,21 +89,24 @@ config_bounds <- list(
     pred.cons  = c(0.5, 0.01, 0.01),
     pred.resp  = c(0.40, 0.40, 0.40),
     pred.assim = c(0.01, 0.01, 0.01),
-    pred.mort  = c(0.01, 0.01, 0.01)
+    pred.mort  = c(0.01, 0.01, 0.01),
+    pred.bio_init = c(1000, 500, 100)
   ),
   upper = list(
     pred.cons  = c(0.95, 0.6, 0.6),
     pred.resp  = c(0.95, 0.95, 0.95),
     pred.assim = c(0.30, 0.60, 0.60),
-    pred.mort  = c(0.05, 0.05, 0.05)
+    pred.mort  = c(0.05, 0.05, 0.05),
+    pred.bio_init = c(2E5, 5E4, 1E4)
   )
 )
 
-config_calibrated = calibrate_foodweb_ga(config = config.orig, bounds = config_bounds)
+
+config_calibrated = calibrate_foodweb_ga(config = config.orig, bounds = config_bounds,max_iter = 200,pop_size = 500)
 
 model_calibrated = run_eco_energetic_model(config = config_calibrated$Optimized_Config)
 
-plot_foodweb_results(model_calibrated, plot_type = 'biomass')
+plot_foodweb_results(model_calibrated, plot_type = 'biomass',t_start = 1)
 ```
 
 ## Calculating OFLs for harvest rates
@@ -117,9 +122,9 @@ These functions return a modified config object with the harvest rates set to th
 Let's run both and compare
 
 ```{r}
-config_ofl_meanTL = calculate_PPR_OFL(config_calibrated$Optimized_Config,mean_tl = F,management_buffer = 0.9)
-config_ofl_actualTL = calculate_PPR_OFL(config_calibrated$Optimized_Config,mean_tl = T,management_buffer = 0.9)
-config_ofl_analytical = calculate_analytical_OFL(config_calibrated$Optimized_Config,management_buffer = 0.5)
+config_ofl_meanTL = calculate_PPR_OFL(config_calibrated$Optimized_Config,mean_tl = T,management_buffer = 0.9)
+config_ofl_actualTL = calculate_PPR_OFL(config_calibrated$Optimized_Config,mean_tl = F,management_buffer = 0.9)
+config_ofl_analytical = calculate_analytical_OFL(config_calibrated$Optimized_Config,management_buffer = 0.9)
 
 ofl_meanTL = config_ofl_meanTL$True_OFL
 ofl_actualTL = config_ofl_actualTL$True_OFL
@@ -138,9 +143,9 @@ model_ofl_meanTL = run_eco_energetic_model(config = config_ofl_meanTL$config)
 model_ofl_actualTL = run_eco_energetic_model(config = config_ofl_actualTL$config)
 model_ofl_analytical = run_eco_energetic_model(config = config_ofl_analytical$adjusted_config)
 
-plot_foodweb_results(model_ofl_meanTL, plot_type = 'biomass')
-plot_foodweb_results(model_ofl_actualTL, plot_type = 'biomass')
-plot_foodweb_results(model_ofl_analytical, plot_type = 'biomass')
+plot_foodweb_results(model_ofl_meanTL, plot_type = 'biomass',t_start = 5)
+plot_foodweb_results(model_ofl_actualTL, plot_type = 'biomass',t_start = 5)
+plot_foodweb_results(model_ofl_analytical, plot_type = 'biomass',t_start = 5)
 
 ```
 
@@ -155,12 +160,12 @@ Let's do one with just some noise around the calculated OFL
 ```{r}
 ntime = config_ofl_analytical$adjusted_config$time_steps
 harvest_rand = data.frame(Time = 1:ntime, 
-                        harvest = ofl_analytical * runif(ntime, 0.75, 1.25))
+                        harvest = ofl_analytical*runif(ntime, 0.75, 1))
 
 model_ofl_analytical_randF = run_eco_energetic_model(config = config_ofl_analytical$adjusted_config,
                                                     harvest_ts = harvest_rand)
 
-plot_foodweb_results(model_ofl_analytical_randF, plot_type = 'biomass')
+plot_foodweb_results(model_ofl_analytical_randF, plot_type = 'biomass',t_start = 5)
 
 ```
 
@@ -168,12 +173,12 @@ We can supply whatever we want in `harvest_ts` for the time series. So let's hav
 
 ```{r}
 harvest_ramp = data.frame(Time = 1:ntime,
-                          harvest = seq(0, ofl_analytical * 2, length.out = ntime) + rnorm(ntime,0, 100))
+                          harvest = seq(0, ofl_analytical * 2, length.out = ntime))
 
 model_ofl_analytical_rampF = run_eco_energetic_model(config = config_ofl_analytical$adjusted_config,
                                                     harvest_ts = harvest_ramp)
 
-plot_foodweb_results(model_ofl_analytical_rampF, plot_type = 'biomass')
+plot_foodweb_results(model_ofl_analytical_rampF, plot_type = 'biomass',t_start = 5)
 ```
 
 ## PPR Ratio
@@ -190,19 +195,19 @@ This function returns a few indicators:
 Let's do that for our 3 harvest scenarios: `model_ofl_analytical`, `model_ofl_analytical_randF`, and `model_ofl_analytical_rampF`
 
 ```{r}
-plot_ppr_ratio(model_ofl_analytical, config_df = config_ofl_analytical$adjusted_config)
+plot_ppr_ratio(model_ofl_analytical, config_df = config_ofl_analytical$adjusted_config,t_start = 5)
 ```
 
 Fairly stable as we'd expect with a constaint catch near the theoretical OFL
 
 ```{r}
-plot_ppr_ratio(model_ofl_analytical_randF, config_df = config_ofl_analytical$adjusted_config)
+plot_ppr_ratio(model_ofl_analytical_randF, config_df = config_ofl_analytical$adjusted_config,t_start = 5)
 ```
 
 More variable than before but we didn't change the mean harvest, so it looks about the same.
 
 ```{r}
-plot_ppr_ratio(model_ofl_analytical_rampF, config_df = config_ofl_analytical$adjusted_config)
+plot_ppr_ratio(model_ofl_analytical_rampF, config_df = config_ofl_analytical$adjusted_config,t_start = 5)
 
 ```
 

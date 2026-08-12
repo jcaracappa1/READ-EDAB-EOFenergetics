@@ -2,7 +2,7 @@
 % Please edit documentation in R/calculate_analytical_OFL.R
 \name{calculate_analytical_OFL}
 \alias{calculate_analytical_OFL}
-\title{Calculate True Analytical OFL Based on Model Mass Balance}
+\title{Calculate Flux-Based Analytical OFL (Steady-State Surplus)}
 \usage{
 calculate_analytical_OFL(config, management_buffer = 1)
 }
@@ -12,8 +12,8 @@ calculate_analytical_OFL(config, management_buffer = 1)
 \item{management_buffer}{Numeric. Buffer applied to the final calculated OFL (default 1.0).}
 }
 \value{
-A list containing the true OFL, the limiting trophic level, the unfished baselines, and the adjusted config.
+A list containing the sustainable OFL, limiting TL, surplus fluxes, and adjusted config.
 }
 \description{
-Calculate True Analytical OFL Based on Model Mass Balance
+Calculate Flux-Based Analytical OFL (Steady-State Surplus)
 }

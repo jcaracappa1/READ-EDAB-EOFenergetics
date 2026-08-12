@@ -3,6 +3,7 @@
 export(calculate_PPR_OFL)
 export(calculate_analytical_OFL)
 export(calibrate_foodweb_ga)
+export(check_mass_balance)
 export(plot_foodweb_results)
 export(plot_ppr_ratio)
 export(run_eco_energetic_model)
