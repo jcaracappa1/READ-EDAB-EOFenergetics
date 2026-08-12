@@ -4,12 +4,19 @@
 \alias{plot_foodweb_results}
 \title{Plot Marine Ecosystem Mass Balance Results}
 \usage{
-plot_foodweb_results(results_df, plot_type = "biomass", include_pp = F)
+plot_foodweb_results(
+  results_df,
+  plot_type = "biomass",
+  include_pp = F,
+  t_start = NULL
+)
 }
 \arguments{
 \item{results_df}{Dataframe output from \code{simulate_marine_foodweb}}
 
 \item{plot_type}{Character. Either "biomass", "harvest", "flux", or "cumulative".}
+
+\item{t_start}{Numeric. Optional start year of plots}
 }
 \value{
 A ggplot object

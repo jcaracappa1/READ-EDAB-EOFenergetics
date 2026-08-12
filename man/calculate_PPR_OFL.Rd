@@ -9,7 +9,7 @@ calculate_PPR_OFL(config, mean_tl = FALSE, management_buffer = 1)
 \arguments{
 \item{config}{A named list containing the ecosystem parameters.}
 
-\item{mean_tl}{Logical. If TRUE, calculates OFL using a biomass-weighted mean trophic level.
+\item{mean_tl}{Logical. If TRUE, calculates OFL using a catch-weighted mean trophic level.
 If FALSE, uses discrete trophic levels.}
 
 \item{management_buffer}{Numeric. Proportion of the OFL to set as the actual harvest target.}

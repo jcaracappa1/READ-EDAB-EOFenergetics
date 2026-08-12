@@ -88,6 +88,8 @@ run_eco_energetic_model = function(config, harvest_ts = NULL){
       # Partition the consumed carbon
       assimilation <- consumption * pred.assim[i]
       respiration  <- consumption * pred.resp[i]
+      
+      waste <- consumption - assimilation - respiration
       current_resp_flux <- current_resp_flux + respiration
       
       # Determine loss to the next trophic level (predation)
@@ -101,27 +103,33 @@ run_eco_energetic_model = function(config, harvest_ts = NULL){
       
       # Calculate intended harvest for this specific trophic level
       if(!is.null(harvest_ts)){
-        intended_harvest = harvest_ts$harvest[which(harvest_ts$Time == t)] *pred.harvest.prop[i]
+        intended_harvest = harvest_ts$harvest[which(harvest_ts$Time == t)] * pred.harvest.prop[i]
       }else{
         intended_harvest <- harvest.tot * pred.harvest.prop[i]  
       }
       
+      # 1. Determine available biomass before harvest (after predation and assimilation)
+      pre_harvest_bio <- prev_tl[i] + assimilation - predation
+      pre_harvest_bio <- max(0, pre_harvest_bio) 
       
-      # Determine available biomass before harvest is applied
-      mortality <- prev_tl[i] * pred.mort[i]
-      available_bio <- prev_tl[i] + assimilation - predation - mortality
-      available_bio <- max(0, available_bio) 
+      # 2. Extract the harvest first
+      actual_harvest <- min(intended_harvest, pre_harvest_bio)
+      post_harvest_bio <- pre_harvest_bio - actual_harvest
       
-      #add mortality to detritus
-      current_det_flux = current_det_flux + mortality
+      # 3. Calculate compensatory mortality on the remaining post-harvest biomass
+      mortality <- post_harvest_bio * pred.mort[i] * (post_harvest_bio / pred.bio_init[i])
       
-      # Cap the actual harvest so we don't extract more carbon than exists
-      actual_harvest <- min(intended_harvest, available_bio)
+      # 4. Finalize the standing biomass for the next time step
+      final_bio <- post_harvest_bio - mortality
+      final_bio <- max(0, final_bio)
+      
+      # Add mortality and waste to the detritus pool
+      current_det_flux = current_det_flux + mortality + waste
       
       # Record fluxes for this specific TL
       current_harvest_flux <- current_harvest_flux + actual_harvest
       out[[paste0("pred.harvest_", i)]][t] <- actual_harvest
-      out[[paste0("pred.bio_", i)]][t] <- available_bio - actual_harvest
+      out[[paste0("pred.bio_", i)]][t] <- final_bio
     }
     
     # Update cumulative sinks
