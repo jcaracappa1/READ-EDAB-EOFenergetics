@@ -1,6 +1,6 @@
-# Calibrate Ecosystem Model via Staged Genetic Algorithm
+# Calibrate Ecosystem Model via Genetic Algorithm
 
-Calibrate Ecosystem Model via Staged Genetic Algorithm
+Calibrate Ecosystem Model via Genetic Algorithm
 
 ## Usage
 
@@ -9,8 +9,7 @@ calibrate_foodweb_ga(
   config,
   bounds,
   pop_size = 100,
-  max_iter_stage1 = 50,
-  max_iter_stage2 = 100,
+  max_iter = 150,
   n_cores = parallel::detectCores() - 1
 )
 ```
@@ -23,20 +22,16 @@ calibrate_foodweb_ga(
 
 - bounds:
 
-  A list containing 'lower' and 'upper' named lists for the parameter
+  A list containing 'lower' and 'upper' named lists for parameter
   limits.
 
 - pop_size:
 
   Integer. Number of individuals in the population.
 
-- max_iter_stage1:
+- max_iter:
 
-  Integer. Maximum generations for survival calibration.
-
-- max_iter_stage2:
-
-  Integer. Maximum generations for equilibrium calibration.
+  Integer. Maximum generations for calibration.
 
 - n_cores:
 

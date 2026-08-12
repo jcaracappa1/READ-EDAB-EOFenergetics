@@ -16,7 +16,7 @@ calculate_PPR_OFL(config, mean_tl = FALSE, management_buffer = 1)
 
 - mean_tl:
 
-  Logical. If TRUE, calculates OFL using a biomass-weighted mean trophic
+  Logical. If TRUE, calculates OFL using a catch-weighted mean trophic
   level. If FALSE, uses discrete trophic levels.
 
 - management_buffer:

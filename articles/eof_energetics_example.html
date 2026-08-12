@@ -122,6 +122,7 @@ tissue</li>
 <li>pred.mort: proportion of current biomass lost to natural
 mortality</li>
 <li>pred.bio_init: initial biomass of all consumers</li>
+<li>pred.tl: TL of each predator</li>
 <li>harvest.tot: total harvest (mg C time-1)</li>
 <li>pred.harvest.prop: proportion of harvest from each TL</li>
 <li>det.bio_init: initial biomass of detritus</li>
@@ -129,8 +130,8 @@ mortality</li>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">config.orig</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>  time_steps <span class="op">=</span> <span class="fl">100</span>,</span>
-<span>  ppd <span class="op">=</span> <span class="fl">5000</span>,</span>
-<span>  pp_init <span class="op">=</span> <span class="fl">10000</span>,</span>
+<span>  ppd <span class="op">=</span> <span class="fl">1E6</span>,</span>
+<span>  pp_init <span class="op">=</span> <span class="fl">5E6</span>,</span>
 <span>  pp.seq <span class="op">=</span> <span class="fl">0.05</span>,</span>
 <span>  seq.bio_init <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>  tl.max <span class="op">=</span> <span class="fl">3</span>,</span>
@@ -139,6 +140,7 @@ mortality</li>
 <span>  pred.assim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.1</span>, <span class="fl">0.1</span>, <span class="fl">0.1</span><span class="op">)</span>,</span>
 <span>  pred.bio_init <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2000</span>,<span class="fl">1000</span>,<span class="fl">500</span><span class="op">)</span>,</span>
 <span>  pred.mort <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.01</span>,<span class="fl">0.01</span>,<span class="fl">0.01</span><span class="op">)</span>,</span>
+<span>  pred.tl <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>,<span class="fl">3</span>,<span class="fl">4</span><span class="op">)</span>,</span>
 <span>  harvest.tot <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>  pred.harvest.prop <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.5</span>,<span class="fl">0.3</span>,<span class="fl">0.2</span><span class="op">)</span>,</span>
 <span>  det.bio_init <span class="op">=</span> <span class="fl">0</span></span>
@@ -174,24 +176,26 @@ the output.</p>
 <span>    pred.cons  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.5</span>, <span class="fl">0.01</span>, <span class="fl">0.01</span><span class="op">)</span>,</span>
 <span>    pred.resp  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.40</span>, <span class="fl">0.40</span>, <span class="fl">0.40</span><span class="op">)</span>,</span>
 <span>    pred.assim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.01</span>, <span class="fl">0.01</span>, <span class="fl">0.01</span><span class="op">)</span>,</span>
-<span>    pred.mort  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.01</span>, <span class="fl">0.01</span>, <span class="fl">0.01</span><span class="op">)</span></span>
+<span>    pred.mort  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.01</span>, <span class="fl">0.01</span>, <span class="fl">0.01</span><span class="op">)</span>,</span>
+<span>    pred.bio_init <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1000</span>, <span class="fl">500</span>, <span class="fl">100</span><span class="op">)</span></span>
 <span>  <span class="op">)</span>,</span>
 <span>  upper <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>    pred.cons  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.95</span>, <span class="fl">0.6</span>, <span class="fl">0.6</span><span class="op">)</span>,</span>
 <span>    pred.resp  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.95</span>, <span class="fl">0.95</span>, <span class="fl">0.95</span><span class="op">)</span>,</span>
 <span>    pred.assim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.30</span>, <span class="fl">0.60</span>, <span class="fl">0.60</span><span class="op">)</span>,</span>
-<span>    pred.mort  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.05</span>, <span class="fl">0.05</span><span class="op">)</span></span>
+<span>    pred.mort  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.05</span>, <span class="fl">0.05</span><span class="op">)</span>,</span>
+<span>    pred.bio_init <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2E5</span>, <span class="fl">5E4</span>, <span class="fl">1E4</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">config_calibrated</span> <span class="op">=</span> <span class="fu"><a href="../reference/calibrate_foodweb_ga.html">calibrate_foodweb_ga</a></span><span class="op">(</span>config <span class="op">=</span> <span class="va">config.orig</span>, bounds <span class="op">=</span> <span class="va">config_bounds</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## Starting Stage 1: Survival (Max Iterations = 50, Cores = 3)</span></span></code></pre>
-<pre><code><span><span class="co">## Starting Stage 2: Equilibrium (Max Iterations = 100)</span></span></code></pre>
-<pre><code><span><span class="co">## Calibration complete. Best fitness score: -124.97</span></span></code></pre>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<span></span>
+<span><span class="va">config_calibrated</span> <span class="op">=</span> <span class="fu"><a href="../reference/calibrate_foodweb_ga.html">calibrate_foodweb_ga</a></span><span class="op">(</span>config <span class="op">=</span> <span class="va">config.orig</span>, bounds <span class="op">=</span> <span class="va">config_bounds</span>,max_iter <span class="op">=</span> <span class="fl">200</span>,pop_size <span class="op">=</span> <span class="fl">500</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">## Starting GA Calibration (Max Iterations = 200, Cores = 3)</span></span></code></pre>
+<pre><code><span><span class="co">## Calibration complete. Best fitness score: 0</span></span></code></pre>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">model_calibrated</span> <span class="op">=</span> <span class="fu"><a href="../reference/run_eco_energetic_model.html">run_eco_energetic_model</a></span><span class="op">(</span>config <span class="op">=</span> <span class="va">config_calibrated</span><span class="op">$</span><span class="va">Optimized_Config</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="../reference/plot_foodweb_results.html">plot_foodweb_results</a></span><span class="op">(</span><span class="va">model_calibrated</span>, plot_type <span class="op">=</span> <span class="st">'biomass'</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/plot_foodweb_results.html">plot_foodweb_results</a></span><span class="op">(</span><span class="va">model_calibrated</span>, plot_type <span class="op">=</span> <span class="st">'biomass'</span>,t_start <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
 <p><img src="eof_energetics_example_files/figure-html/unnamed-chunk-3-1.png" class="r-plt" alt="" width="700"></p>
 </div>
 <div class="section level2">
@@ -215,36 +219,36 @@ assuming a fixed harvest proportion in <code>config</code>.</p>
 rates set to the calculated OFL.We can also set a
 <code>management_target</code> to scale the OFL to use.</p>
 <p>Let’s run both and compare</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">config_ofl_meanTL</span> <span class="op">=</span> <span class="fu"><a href="../reference/calculate_PPR_OFL.html">calculate_PPR_OFL</a></span><span class="op">(</span><span class="va">config_calibrated</span><span class="op">$</span><span class="va">Optimized_Config</span>,mean_tl <span class="op">=</span> <span class="cn">F</span>,management_buffer <span class="op">=</span> <span class="fl">0.9</span><span class="op">)</span></span>
-<span><span class="va">config_ofl_actualTL</span> <span class="op">=</span> <span class="fu"><a href="../reference/calculate_PPR_OFL.html">calculate_PPR_OFL</a></span><span class="op">(</span><span class="va">config_calibrated</span><span class="op">$</span><span class="va">Optimized_Config</span>,mean_tl <span class="op">=</span> <span class="cn">T</span>,management_buffer <span class="op">=</span> <span class="fl">0.9</span><span class="op">)</span></span>
-<span><span class="va">config_ofl_analytical</span> <span class="op">=</span> <span class="fu"><a href="../reference/calculate_analytical_OFL.html">calculate_analytical_OFL</a></span><span class="op">(</span><span class="va">config_calibrated</span><span class="op">$</span><span class="va">Optimized_Config</span>,management_buffer <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">config_ofl_meanTL</span> <span class="op">=</span> <span class="fu"><a href="../reference/calculate_PPR_OFL.html">calculate_PPR_OFL</a></span><span class="op">(</span><span class="va">config_calibrated</span><span class="op">$</span><span class="va">Optimized_Config</span>,mean_tl <span class="op">=</span> <span class="cn">T</span>,management_buffer <span class="op">=</span> <span class="fl">0.9</span><span class="op">)</span></span>
+<span><span class="va">config_ofl_actualTL</span> <span class="op">=</span> <span class="fu"><a href="../reference/calculate_PPR_OFL.html">calculate_PPR_OFL</a></span><span class="op">(</span><span class="va">config_calibrated</span><span class="op">$</span><span class="va">Optimized_Config</span>,mean_tl <span class="op">=</span> <span class="cn">F</span>,management_buffer <span class="op">=</span> <span class="fl">0.9</span><span class="op">)</span></span>
+<span><span class="va">config_ofl_analytical</span> <span class="op">=</span> <span class="fu"><a href="../reference/calculate_analytical_OFL.html">calculate_analytical_OFL</a></span><span class="op">(</span><span class="va">config_calibrated</span><span class="op">$</span><span class="va">Optimized_Config</span>,management_buffer <span class="op">=</span> <span class="fl">0.9</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">ofl_meanTL</span> <span class="op">=</span> <span class="va">config_ofl_meanTL</span><span class="op">$</span><span class="va">True_OFL</span></span>
 <span><span class="va">ofl_actualTL</span> <span class="op">=</span> <span class="va">config_ofl_actualTL</span><span class="op">$</span><span class="va">True_OFL</span></span>
 <span><span class="va">ofl_analytical</span> <span class="op">=</span> <span class="va">config_ofl_analytical</span><span class="op">$</span><span class="va">System_OFL</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/message.html" class="external-link">message</a></span><span class="op">(</span><span class="st">'OFL with mean TL: '</span>,<span class="va">ofl_meanTL</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## OFL with mean TL: 67.6257812582941</span></span></code></pre>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<pre><code><span><span class="co">## OFL with mean TL: 153645.138558121</span></span></code></pre>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/message.html" class="external-link">message</a></span><span class="op">(</span><span class="st">'OFL with Actual TL: '</span>,<span class="va">ofl_actualTL</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## OFL with Actual TL: 334.670832274644</span></span></code></pre>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<pre><code><span><span class="co">## OFL with Actual TL: 160012.48524833</span></span></code></pre>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/message.html" class="external-link">message</a></span><span class="op">(</span><span class="st">'OFL with Analytical Method: '</span>,<span class="va">ofl_analytical</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## OFL with Analytical Method: 250.048443887529</span></span></code></pre>
+<pre><code><span><span class="co">## OFL with Analytical Method: 9666.15252887876</span></span></code></pre>
 <p>As you can see they care quite different. Let’s see what those look
 like in the output</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">model_ofl_meanTL</span> <span class="op">=</span> <span class="fu"><a href="../reference/run_eco_energetic_model.html">run_eco_energetic_model</a></span><span class="op">(</span>config <span class="op">=</span> <span class="va">config_ofl_meanTL</span><span class="op">$</span><span class="va">config</span><span class="op">)</span></span>
 <span><span class="va">model_ofl_actualTL</span> <span class="op">=</span> <span class="fu"><a href="../reference/run_eco_energetic_model.html">run_eco_energetic_model</a></span><span class="op">(</span>config <span class="op">=</span> <span class="va">config_ofl_actualTL</span><span class="op">$</span><span class="va">config</span><span class="op">)</span></span>
 <span><span class="va">model_ofl_analytical</span> <span class="op">=</span> <span class="fu"><a href="../reference/run_eco_energetic_model.html">run_eco_energetic_model</a></span><span class="op">(</span>config <span class="op">=</span> <span class="va">config_ofl_analytical</span><span class="op">$</span><span class="va">adjusted_config</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="../reference/plot_foodweb_results.html">plot_foodweb_results</a></span><span class="op">(</span><span class="va">model_ofl_meanTL</span>, plot_type <span class="op">=</span> <span class="st">'biomass'</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/plot_foodweb_results.html">plot_foodweb_results</a></span><span class="op">(</span><span class="va">model_ofl_meanTL</span>, plot_type <span class="op">=</span> <span class="st">'biomass'</span>,t_start <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span></code></pre></div>
 <p><img src="eof_energetics_example_files/figure-html/unnamed-chunk-5-1.png" class="r-plt" alt="" width="700"></p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_foodweb_results.html">plot_foodweb_results</a></span><span class="op">(</span><span class="va">model_ofl_actualTL</span>, plot_type <span class="op">=</span> <span class="st">'biomass'</span><span class="op">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_foodweb_results.html">plot_foodweb_results</a></span><span class="op">(</span><span class="va">model_ofl_actualTL</span>, plot_type <span class="op">=</span> <span class="st">'biomass'</span>,t_start <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span></code></pre></div>
 <p><img src="eof_energetics_example_files/figure-html/unnamed-chunk-5-2.png" class="r-plt" alt="" width="700"></p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_foodweb_results.html">plot_foodweb_results</a></span><span class="op">(</span><span class="va">model_ofl_analytical</span>, plot_type <span class="op">=</span> <span class="st">'biomass'</span><span class="op">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_foodweb_results.html">plot_foodweb_results</a></span><span class="op">(</span><span class="va">model_ofl_analytical</span>, plot_type <span class="op">=</span> <span class="st">'biomass'</span>,t_start <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span></code></pre></div>
 <p><img src="eof_energetics_example_files/figure-html/unnamed-chunk-5-3.png" class="r-plt" alt="" width="700"></p>
 <p>We can see here that if choosing the PPR method with
 <code>mean_TL = F</code> we get a system that crashes. However the
@@ -259,27 +263,27 @@ dataframe (<code>harvest_ts</code>) to
 <code>run_eco_energetic_model</code> to simulate different
 scenarios.</p>
 <p>Let’s do one with just some noise around the calculated OFL</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ntime</span> <span class="op">=</span> <span class="va">config_ofl_analytical</span><span class="op">$</span><span class="va">adjusted_config</span><span class="op">$</span><span class="va">time_steps</span></span>
 <span><span class="va">harvest_rand</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>Time <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="va">ntime</span>, </span>
-<span>                        harvest <span class="op">=</span> <span class="va">ofl_analytical</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="va">ntime</span>, <span class="fl">0.75</span>, <span class="fl">1.25</span><span class="op">)</span><span class="op">)</span></span>
+<span>                        harvest <span class="op">=</span> <span class="va">ofl_analytical</span><span class="op">*</span><span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="va">ntime</span>, <span class="fl">0.75</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">model_ofl_analytical_randF</span> <span class="op">=</span> <span class="fu"><a href="../reference/run_eco_energetic_model.html">run_eco_energetic_model</a></span><span class="op">(</span>config <span class="op">=</span> <span class="va">config_ofl_analytical</span><span class="op">$</span><span class="va">adjusted_config</span>,</span>
 <span>                                                    harvest_ts <span class="op">=</span> <span class="va">harvest_rand</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="../reference/plot_foodweb_results.html">plot_foodweb_results</a></span><span class="op">(</span><span class="va">model_ofl_analytical_randF</span>, plot_type <span class="op">=</span> <span class="st">'biomass'</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/plot_foodweb_results.html">plot_foodweb_results</a></span><span class="op">(</span><span class="va">model_ofl_analytical_randF</span>, plot_type <span class="op">=</span> <span class="st">'biomass'</span>,t_start <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span></code></pre></div>
 <p><img src="eof_energetics_example_files/figure-html/unnamed-chunk-6-1.png" class="r-plt" alt="" width="700"></p>
 <p>We can supply whatever we want in <code>harvest_ts</code> for the
 time series. So let’s have one with a linear ramp starting at zero then
 going to twice the OFL.</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">harvest_ramp</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>Time <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="va">ntime</span>,</span>
-<span>                          harvest <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="va">ofl_analytical</span> <span class="op">*</span> <span class="fl">2</span>, length.out <span class="op">=</span> <span class="va">ntime</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="va">ntime</span>,<span class="fl">0</span>, <span class="fl">100</span><span class="op">)</span><span class="op">)</span></span>
+<span>                          harvest <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="va">ofl_analytical</span> <span class="op">*</span> <span class="fl">2</span>, length.out <span class="op">=</span> <span class="va">ntime</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">model_ofl_analytical_rampF</span> <span class="op">=</span> <span class="fu"><a href="../reference/run_eco_energetic_model.html">run_eco_energetic_model</a></span><span class="op">(</span>config <span class="op">=</span> <span class="va">config_ofl_analytical</span><span class="op">$</span><span class="va">adjusted_config</span>,</span>
 <span>                                                    harvest_ts <span class="op">=</span> <span class="va">harvest_ramp</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="../reference/plot_foodweb_results.html">plot_foodweb_results</a></span><span class="op">(</span><span class="va">model_ofl_analytical_rampF</span>, plot_type <span class="op">=</span> <span class="st">'biomass'</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/plot_foodweb_results.html">plot_foodweb_results</a></span><span class="op">(</span><span class="va">model_ofl_analytical_rampF</span>, plot_type <span class="op">=</span> <span class="st">'biomass'</span>,t_start <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span></code></pre></div>
 <p><img src="eof_energetics_example_files/figure-html/unnamed-chunk-7-1.png" class="r-plt" alt="" width="700"></p>
 </div>
 <div class="section level2">
@@ -307,70 +311,67 @@ Christensen 1995)</li>
 <code>model_ofl_analytical</code>,
 <code>model_ofl_analytical_randF</code>, and
 <code>model_ofl_analytical_rampF</code></p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_ppr_ratio.html">plot_ppr_ratio</a></span><span class="op">(</span><span class="va">model_ofl_analytical</span>, config_df <span class="op">=</span> <span class="va">config_ofl_analytical</span><span class="op">$</span><span class="va">adjusted_config</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## Joining with `by = join_by(TL)`</span></span></code></pre>
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_ppr_ratio.html">plot_ppr_ratio</a></span><span class="op">(</span><span class="va">model_ofl_analytical</span>, config_df <span class="op">=</span> <span class="va">config_ofl_analytical</span><span class="op">$</span><span class="va">adjusted_config</span>,t_start <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## $ppr.stats</span></span>
-<span><span class="co">## <span style="color: #949494;"># A tibble: 400 × 3</span></span></span>
-<span><span class="co">##     Time name             value</span></span>
-<span><span class="co">##    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 1</span>     1 mean.TL.bio     1.57  </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 2</span>     1 mean.TL.harvt   0     </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 3</span>     1 ppr.tot         0     </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 4</span>     1 ppr.ratio       0     </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 5</span>     2 mean.TL.bio     1.56  </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 6</span>     2 mean.TL.harvt   1.26  </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 7</span>     2 ppr.tot       281.    </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 8</span>     2 ppr.ratio       0.056<span style="text-decoration: underline;">2</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 9</span>     3 mean.TL.bio     1.57  </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">10</span>     3 mean.TL.harvt   1.26  </span></span>
-<span><span class="co">## <span style="color: #949494;"># ℹ 390 more rows</span></span></span>
+<span><span class="co">## <span style="color: #949494;"># A tibble: 576 × 3</span></span></span>
+<span><span class="co">##     Time name                value</span></span>
+<span><span class="co">##    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>               <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 1</span>     5 mean.TL.bio        2.40  </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 2</span>     5 mean.TL.harvt      2.53  </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 3</span>     5 ppr.tot        <span style="text-decoration: underline;">89</span>751.    </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 4</span>     5 harvest.tot     <span style="text-decoration: underline;">8</span>700.    </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 5</span>     5 biomass.tot   <span style="text-decoration: underline;">415</span>302.    </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 6</span>     5 ppr.ratio          0.089<span style="text-decoration: underline;">8</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 7</span>     6 mean.TL.bio        2.40  </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 8</span>     6 mean.TL.harvt      2.53  </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 9</span>     6 ppr.tot        <span style="text-decoration: underline;">89</span>751.    </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">10</span>     6 harvest.tot     <span style="text-decoration: underline;">8</span>700.    </span></span>
+<span><span class="co">## <span style="color: #949494;"># ℹ 566 more rows</span></span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## $plot</span></span></code></pre>
 <p><img src="eof_energetics_example_files/figure-html/unnamed-chunk-8-1.png" class="r-plt" alt="" width="700"></p>
 <p>Fairly stable as we’d expect with a constaint catch near the
 theoretical OFL</p>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_ppr_ratio.html">plot_ppr_ratio</a></span><span class="op">(</span><span class="va">model_ofl_analytical_randF</span>, config_df <span class="op">=</span> <span class="va">config_ofl_analytical</span><span class="op">$</span><span class="va">adjusted_config</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## Joining with `by = join_by(TL)`</span></span></code></pre>
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_ppr_ratio.html">plot_ppr_ratio</a></span><span class="op">(</span><span class="va">model_ofl_analytical_randF</span>, config_df <span class="op">=</span> <span class="va">config_ofl_analytical</span><span class="op">$</span><span class="va">adjusted_config</span>,t_start <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## $ppr.stats</span></span>
-<span><span class="co">## <span style="color: #949494;"># A tibble: 400 × 3</span></span></span>
-<span><span class="co">##     Time name            value</span></span>
-<span><span class="co">##    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 1</span>     1 mean.TL.bio     1.57 </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 2</span>     1 mean.TL.harvt   0    </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 3</span>     1 ppr.tot         0    </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 4</span>     1 ppr.ratio       0    </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 5</span>     2 mean.TL.bio     1.58 </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 6</span>     2 mean.TL.harvt   1.26 </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 7</span>     2 ppr.tot       612.   </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 8</span>     2 ppr.ratio       0.122</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 9</span>     3 mean.TL.bio     1.59 </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">10</span>     3 mean.TL.harvt   1.26 </span></span>
-<span><span class="co">## <span style="color: #949494;"># ℹ 390 more rows</span></span></span>
+<span><span class="co">## <span style="color: #949494;"># A tibble: 576 × 3</span></span></span>
+<span><span class="co">##     Time name                value</span></span>
+<span><span class="co">##    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>               <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 1</span>     5 mean.TL.bio        2.40  </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 2</span>     5 mean.TL.harvt      2.53  </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 3</span>     5 ppr.tot        <span style="text-decoration: underline;">77</span>891.    </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 4</span>     5 harvest.tot     <span style="text-decoration: underline;">7</span>550.    </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 5</span>     5 biomass.tot   <span style="text-decoration: underline;">416</span>307.    </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 6</span>     5 ppr.ratio          0.077<span style="text-decoration: underline;">9</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 7</span>     6 mean.TL.bio        2.40  </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 8</span>     6 mean.TL.harvt      2.53  </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 9</span>     6 ppr.tot        <span style="text-decoration: underline;">81</span>770.    </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">10</span>     6 harvest.tot     <span style="text-decoration: underline;">7</span>926.    </span></span>
+<span><span class="co">## <span style="color: #949494;"># ℹ 566 more rows</span></span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## $plot</span></span></code></pre>
 <p><img src="eof_energetics_example_files/figure-html/unnamed-chunk-9-1.png" class="r-plt" alt="" width="700"></p>
 <p>More variable than before but we didn’t change the mean harvest, so
 it looks about the same.</p>
-<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_ppr_ratio.html">plot_ppr_ratio</a></span><span class="op">(</span><span class="va">model_ofl_analytical_rampF</span>, config_df <span class="op">=</span> <span class="va">config_ofl_analytical</span><span class="op">$</span><span class="va">adjusted_config</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## Joining with `by = join_by(TL)`</span></span></code></pre>
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/plot_ppr_ratio.html">plot_ppr_ratio</a></span><span class="op">(</span><span class="va">model_ofl_analytical_rampF</span>, config_df <span class="op">=</span> <span class="va">config_ofl_analytical</span><span class="op">$</span><span class="va">adjusted_config</span>,t_start <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## $ppr.stats</span></span>
-<span><span class="co">## <span style="color: #949494;"># A tibble: 400 × 3</span></span></span>
-<span><span class="co">##     Time name              value</span></span>
-<span><span class="co">##    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 1</span>     1 mean.TL.bio      1.57  </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 2</span>     1 mean.TL.harvt    0     </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 3</span>     1 ppr.tot          0     </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 4</span>     1 ppr.ratio        0     </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 5</span>     2 mean.TL.bio      1.54  </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 6</span>     2 mean.TL.harvt    1.26  </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 7</span>     2 ppr.tot       -<span style="color: #BB0000;">426.</span>    </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 8</span>     2 ppr.ratio       -<span style="color: #BB0000;">0.085</span><span style="color: #BB0000; text-decoration: underline;">1</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 9</span>     3 mean.TL.bio      1.54  </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">10</span>     3 mean.TL.harvt    1.26  </span></span>
-<span><span class="co">## <span style="color: #949494;"># ℹ 390 more rows</span></span></span>
+<span><span class="co">## <span style="color: #949494;"># A tibble: 576 × 3</span></span></span>
+<span><span class="co">##     Time name                 value</span></span>
+<span><span class="co">##    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 1</span>     5 mean.TL.bio        2.40   </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 2</span>     5 mean.TL.harvt      2.53   </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 3</span>     5 ppr.tot         <span style="text-decoration: underline;">8</span>058.     </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 4</span>     5 harvest.tot      781.     </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 5</span>     5 biomass.tot   <span style="text-decoration: underline;">429</span>506.     </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 6</span>     5 ppr.ratio          0.008<span style="text-decoration: underline;">06</span></span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 7</span>     6 mean.TL.bio        2.40   </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 8</span>     6 mean.TL.harvt      2.53   </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;"> 9</span>     6 ppr.tot        <span style="text-decoration: underline;">10</span>073.     </span></span>
+<span><span class="co">## <span style="color: #BCBCBC;">10</span>     6 harvest.tot      976.     </span></span>
+<span><span class="co">## <span style="color: #949494;"># ℹ 566 more rows</span></span></span>
 <span><span class="co">## </span></span>
 <span><span class="co">## $plot</span></span></code></pre>
 <p><img src="eof_energetics_example_files/figure-html/unnamed-chunk-10-1.png" class="r-plt" alt="" width="700"></p>

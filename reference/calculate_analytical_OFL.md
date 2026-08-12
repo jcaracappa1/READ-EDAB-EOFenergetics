@@ -1,6 +1,6 @@
-# Calculate True Analytical OFL Based on Model Mass Balance
+# Calculate Flux-Based Analytical OFL (Steady-State Surplus)
 
-Calculate True Analytical OFL Based on Model Mass Balance
+Calculate Flux-Based Analytical OFL (Steady-State Surplus)
 
 ## Usage
 
@@ -20,5 +20,5 @@ calculate_analytical_OFL(config, management_buffer = 1)
 
 ## Value
 
-A list containing the true OFL, the limiting trophic level, the unfished
-baselines, and the adjusted config.
+A list containing the sustainable OFL, limiting TL, surplus fluxes, and
+adjusted config.

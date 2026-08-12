@@ -5,9 +5,11 @@
 - [`calculate_PPR_OFL()`](https://jcaracappa1.github.io/READ-EDAB-EOFenergetics/reference/calculate_PPR_OFL.md)
   : Calculate Ecosystem OFL
 - [`calculate_analytical_OFL()`](https://jcaracappa1.github.io/READ-EDAB-EOFenergetics/reference/calculate_analytical_OFL.md)
-  : Calculate True Analytical OFL Based on Model Mass Balance
+  : Calculate Flux-Based Analytical OFL (Steady-State Surplus)
 - [`calibrate_foodweb_ga()`](https://jcaracappa1.github.io/READ-EDAB-EOFenergetics/reference/calibrate_foodweb_ga.md)
-  : Calibrate Ecosystem Model via Staged Genetic Algorithm
+  : Calibrate Ecosystem Model via Genetic Algorithm
+- [`check_mass_balance()`](https://jcaracappa1.github.io/READ-EDAB-EOFenergetics/reference/check_mass_balance.md)
+  : Diagnostic Tool for Ecosystem Mass Balance
 - [`plot_foodweb_results()`](https://jcaracappa1.github.io/READ-EDAB-EOFenergetics/reference/plot_foodweb_results.md)
   : Plot Marine Ecosystem Mass Balance Results
 - [`plot_ppr_ratio()`](https://jcaracappa1.github.io/READ-EDAB-EOFenergetics/reference/plot_ppr_ratio.md)

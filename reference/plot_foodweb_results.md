@@ -5,7 +5,12 @@ Plot Marine Ecosystem Mass Balance Results
 ## Usage
 
 ``` r
-plot_foodweb_results(results_df, plot_type = "biomass", include_pp = F)
+plot_foodweb_results(
+  results_df,
+  plot_type = "biomass",
+  include_pp = F,
+  t_start = NULL
+)
 ```
 
 ## Arguments
@@ -17,6 +22,10 @@ plot_foodweb_results(results_df, plot_type = "biomass", include_pp = F)
 - plot_type:
 
   Character. Either "biomass", "harvest", "flux", or "cumulative".
+
+- t_start:
+
+  Numeric. Optional start year of plots
 
 ## Value
 
